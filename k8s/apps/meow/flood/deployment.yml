@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: flood
-          image: jesec/flood:4.16.1
+          image: jesec/flood:4.16.4
           imagePullPolicy: IfNotPresent
           args:
             - --allowedpath
