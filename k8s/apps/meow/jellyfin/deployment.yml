@@ -19,8 +19,12 @@ spec:
     spec:
       containers:
         - name: jellyfin
-          image: linuxserver/jellyfin:12.4ubu2604-ls66
+          image: jellyfin/jellyfin:12.4
           imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - /bin/sh /config/abyss-spotlight.sh; exec /jellyfin/jellyfin
           env:
             - name: JELLYFIN_PublishedServerUrl
               value: "https://meow.litarvan.com"
@@ -38,8 +42,6 @@ spec:
               containerPort: 7359
               protocol: UDP
           volumeMounts:
-            - name: jellyfin-init
-              mountPath: /custom-cont-init.d
             - name: jellyfin-config
               mountPath: /config
             - name: torrents
@@ -52,9 +54,6 @@ spec:
               memory: 4Gi
               nvidia.com/gpu: 1
       volumes:
-        - name: jellyfin-init
-          persistentVolumeClaim:
-            claimName: jellyfin-init
         - name: jellyfin-config
           persistentVolumeClaim:
             claimName: jellyfin-config
