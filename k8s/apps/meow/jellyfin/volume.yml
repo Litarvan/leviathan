@@ -23,3 +23,28 @@ spec:
               operator: In
               values:
                 - leviathan-alpha
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: jellyfin-init
+spec:
+  capacity:
+    storage: 10Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: local
+  claimRef:
+    namespace: meow
+    name: jellyfin-init
+  local:
+    path: /data/nvme1/meow-jellyfin-init
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - leviathan-alpha

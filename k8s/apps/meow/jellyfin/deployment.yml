@@ -38,6 +38,8 @@ spec:
               containerPort: 7359
               protocol: UDP
           volumeMounts:
+            - name: jellyfin-init
+              mountPath: /custom-cont-init.d
             - name: jellyfin-config
               mountPath: /config
             - name: torrents
