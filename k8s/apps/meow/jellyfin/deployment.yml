@@ -24,7 +24,7 @@ spec:
           command:
             - /bin/sh
             - -c
-            - /bin/sh /config/abyss-spotlight.sh; exec /jellyfin/jellyfin
+            - /bin/bash /config/abyss-spotlight.sh; exec /jellyfin/jellyfin
           env:
             - name: JELLYFIN_PublishedServerUrl
               value: "https://meow.litarvan.com"
