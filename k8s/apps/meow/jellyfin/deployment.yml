@@ -52,6 +52,9 @@ spec:
               memory: 4Gi
               nvidia.com/gpu: 1
       volumes:
+        - name: jellyfin-init
+          persistentVolumeClaim:
+            claimName: jellyfin-init
         - name: jellyfin-config
           persistentVolumeClaim:
             claimName: jellyfin-config
