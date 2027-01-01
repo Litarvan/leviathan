@@ -15,5 +15,6 @@ resources:
   - jackett/
   - radarr/
   - sonarr/
+  - bazarr/
   - jellyfin/
 
