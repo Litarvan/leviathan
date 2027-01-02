@@ -10,8 +10,6 @@ resources:
   - volume-claim.yml
 
   - qbittorrent/
-  - flood/
-  - flaresolverr/
   - jackett/
   - radarr/
   - sonarr/
